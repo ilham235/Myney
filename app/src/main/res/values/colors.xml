@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="myney_sage">#FF3F765F</color>
+    <color name="myney_accent">#FF3F7A68</color>
+    <color name="myney_bg">#FFF2F5F1</color>
+    <color name="myney_bg_dark">#FF121815</color>
+</resources>

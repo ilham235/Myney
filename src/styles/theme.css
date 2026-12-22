@@ -1,0 +1,198 @@
+/* Token tema Claymorphism Myney: warna, gradien, elevasi clay, dan radius.
+ * Seluruh teks, latar, aksen, dan status memenuhi kontras WCAG >= 4.5:1. */
+:root {
+  /* Latar & permukaan */
+  --bg: #E4EEE7;
+  --surface: #F1F7F2;
+  --surface-2: #D8E5DC;
+  --ink: #0E1512;
+  --muted: #55625B;
+  --line: #C8D8CE;
+
+  /* Aksen hijau sage clay */
+  --accent: #41785F;
+  --accent-deep: #2F6B51;
+  --accent-soft: #E2F0E8;
+  --accent-ink: #FFFFFF;
+  --accent-grad: linear-gradient(145deg, #458064, #376A53);
+  --hero-grad: linear-gradient(135deg, #458064 0%, #376A53 100%);
+
+  /* Aksen kuning hangat clay CTA */
+  --yellow: #F6C945;
+  --yellow-deep: #6B5300;
+  --yellow-soft: #FCF0C2;
+  --yellow-ink: #14110A;
+  --yellow-grad: linear-gradient(145deg, #FAD560, #F0BE30);
+
+  /* Semantik uang & status */
+  --income: #2F6B51;
+  --income-soft: #E2F0E8;
+  --expense: var(--ink);
+  --expense-soft: #FBE8E5;
+  --danger: #B33A2E;
+  --danger-soft: #FBE8E5;
+  --warn: #7A5C00;
+  --warn-soft: #FCF0C2;
+  --bar-out: #EBB82A;
+
+  /* Palet grafik 8 kategori */
+  --c1: #41785F;
+  --c2: #D48B28;
+  --c3: #5B8BB4;
+  --c4: #EBB82A;
+  --c5: #8E74B3;
+  --c6: #4B989E;
+  --c7: #C86D7C;
+  --c8: #7DA352;
+
+  /* Kontrol Tambah / Numpad */
+  --add-cat-idle: #47524C;
+  --np-key-bg: #F1F7F2;
+  --np-fn-bg: #E2F0E8;
+
+  /* Elevasi Claymorphism (Light) */
+  --shadow: 0 8px 20px rgba(28, 52, 38, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -3px 6px rgba(132, 162, 144, 0.14);
+  --clay: 0 10px 24px rgba(28, 52, 38, 0.08), 0 3px 8px rgba(28, 52, 38, 0.05), inset 0 2px 4px rgba(255, 255, 255, 0.92), inset 0 -4px 8px rgba(132, 162, 144, 0.16);
+  --clay-sm: 0 6px 14px rgba(28, 52, 38, 0.07), 0 2px 5px rgba(28, 52, 38, 0.04), inset 0 2px 3px rgba(255, 255, 255, 0.88), inset 0 -3px 5px rgba(132, 162, 144, 0.14);
+  --clay-row-ico: 0 3px 8px rgba(28, 52, 38, 0.09);
+  --clay-in: inset 0 3px 6px rgba(28, 52, 38, 0.11), inset 0 -2px 4px rgba(255, 255, 255, 0.78);
+  --clay-pressed: inset 0 3px 7px rgba(28, 52, 38, 0.16), inset 0 -1px 3px rgba(255, 255, 255, 0.7);
+  --clay-g: 0 8px 18px rgba(47, 107, 81, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.34), inset 0 -3px 6px rgba(14, 38, 27, 0.24);
+  --clay-y: 0 8px 18px rgba(182, 134, 18, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.55), inset 0 -3px 6px rgba(154, 108, 6, 0.22);
+  --nav-shadow: 0 -8px 24px rgba(28, 52, 38, 0.09), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+  --scrim-bg: rgba(14, 21, 18, 0.45);
+
+  /* Radius Claymorphism */
+  --r-card: 28px;
+  --r-hero: 34px;
+  --r-sheet: 40px;
+  --r-btn: 20px;
+  --r-sm: 14px;
+  --r-pill: 999px;
+
+  /* Tipografi & Safe Area */
+  --fd: 'Sora', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fb: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0F1612;
+    --surface: #18221D;
+    --surface-2: #1F2B25;
+    --ink: #EEF3EF;
+    --muted: #9BA8A0;
+    --line: #2A3830;
+
+    --accent: #5FA283;
+    --accent-deep: #8CC5A8;
+    --accent-soft: #1E3B2F;
+    --accent-ink: #08100C;
+    --accent-grad: linear-gradient(145deg, #6DB095, #559878);
+    --hero-grad: linear-gradient(135deg, #33684F 0%, #264F3E 100%);
+
+    --yellow: #F6C945;
+    --yellow-deep: #F6C945;
+    --yellow-soft: #3A3110;
+    --yellow-ink: #14110A;
+    --yellow-grad: linear-gradient(145deg, #FAD560, #F0BE30);
+
+    --income: #7CC4A3;
+    --income-soft: #1E3B2F;
+    --expense: var(--ink);
+    --expense-soft: #3D211E;
+    --danger: #E08277;
+    --danger-soft: #3D211E;
+    --warn: #F6C945;
+    --warn-soft: #3A3110;
+    --bar-out: #F6C945;
+
+    --c1: #6DB095;
+    --c2: #E8A54B;
+    --c3: #7FAFD9;
+    --c4: #F6C945;
+    --c5: #AC92D1;
+    --c6: #6EC0C7;
+    --c7: #E08A98;
+    --c8: #9EC470;
+
+    --add-cat-idle: #2B3630;
+    --np-key-bg: #18221D;
+    --np-fn-bg: #1E3B2F;
+
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.08), inset 0 -3px 6px rgba(0, 0, 0, 0.38);
+    --clay: 0 10px 26px rgba(0, 0, 0, 0.48), 0 3px 8px rgba(0, 0, 0, 0.32), inset 0 1.5px 3px rgba(255, 255, 255, 0.08), inset 0 -4px 8px rgba(0, 0, 0, 0.42);
+    --clay-sm: 0 6px 14px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.25), inset 0 1.5px 2px rgba(255, 255, 255, 0.08), inset 0 -3px 5px rgba(0, 0, 0, 0.35);
+    --clay-row-ico: 0 3px 8px rgba(0, 0, 0, 0.38);
+    --clay-in: inset 0 3px 6px rgba(0, 0, 0, 0.52), inset 0 -1.5px 3px rgba(255, 255, 255, 0.05);
+    --clay-pressed: inset 0 3px 7px rgba(0, 0, 0, 0.65), inset 0 -1px 2px rgba(255, 255, 255, 0.04);
+    --clay-g: 0 8px 20px rgba(42, 114, 83, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -3px 6px rgba(8, 22, 15, 0.35);
+    --clay-y: 0 8px 20px rgba(212, 160, 24, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(130, 90, 4, 0.25);
+    --nav-shadow: 0 -8px 26px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.07);
+    --scrim-bg: rgba(4, 8, 6, 0.65);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0F1612;
+  --surface: #18221D;
+  --surface-2: #1F2B25;
+  --ink: #EEF3EF;
+  --muted: #9BA8A0;
+  --line: #2A3830;
+
+  --accent: #5FA283;
+  --accent-deep: #8CC5A8;
+  --accent-soft: #1E3B2F;
+  --accent-ink: #08100C;
+  --accent-grad: linear-gradient(145deg, #6DB095, #559878);
+  --hero-grad: linear-gradient(135deg, #33684F 0%, #264F3E 100%);
+
+  --yellow: #F6C945;
+  --yellow-deep: #F6C945;
+  --yellow-soft: #3A3110;
+  --yellow-ink: #14110A;
+  --yellow-grad: linear-gradient(145deg, #FAD560, #F0BE30);
+
+  --income: #7CC4A3;
+  --income-soft: #1E3B2F;
+  --expense: var(--ink);
+  --expense-soft: #3D211E;
+  --danger: #E08277;
+  --danger-soft: #3D211E;
+  --warn: #F6C945;
+  --warn-soft: #3A3110;
+  --bar-out: #F6C945;
+
+  --c1: #6DB095;
+  --c2: #E8A54B;
+  --c3: #7FAFD9;
+  --c4: #F6C945;
+  --c5: #AC92D1;
+  --c6: #6EC0C7;
+  --c7: #E08A98;
+  --c8: #9EC470;
+
+  --add-cat-idle: #2B3630;
+  --np-key-bg: #18221D;
+  --np-fn-bg: #1E3B2F;
+
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.08), inset 0 -3px 6px rgba(0, 0, 0, 0.38);
+  --clay: 0 10px 26px rgba(0, 0, 0, 0.48), 0 3px 8px rgba(0, 0, 0, 0.32), inset 0 1.5px 3px rgba(255, 255, 255, 0.08), inset 0 -4px 8px rgba(0, 0, 0, 0.42);
+  --clay-sm: 0 6px 14px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.25), inset 0 1.5px 2px rgba(255, 255, 255, 0.08), inset 0 -3px 5px rgba(0, 0, 0, 0.35);
+  --clay-row-ico: 0 3px 8px rgba(0, 0, 0, 0.38);
+  --clay-in: inset 0 3px 6px rgba(0, 0, 0, 0.52), inset 0 -1.5px 3px rgba(255, 255, 255, 0.05);
+  --clay-pressed: inset 0 3px 7px rgba(0, 0, 0, 0.65), inset 0 -1px 2px rgba(255, 255, 255, 0.04);
+  --clay-g: 0 8px 20px rgba(42, 114, 83, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -3px 6px rgba(8, 22, 15, 0.35);
+  --clay-y: 0 8px 20px rgba(212, 160, 24, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(130, 90, 4, 0.25);
+  --nav-shadow: 0 -8px 26px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.07);
+  --scrim-bg: rgba(4, 8, 6, 0.65);
+
+  color-scheme: dark;
+}

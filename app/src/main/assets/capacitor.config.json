@@ -1,0 +1,23 @@
+{
+	"appId": "com.myney.app",
+	"appName": "Myney",
+	"webDir": "dist",
+	"android": {
+		"path": ".",
+		"allowMixedContent": false
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchAutoHide": true,
+			"launchShowDuration": 2500,
+			"launchFadeOutDuration": 0,
+			"backgroundColor": "#3f765f",
+			"showSpinner": false
+		},
+		"SystemBars": {
+			"insetsHandling": "css",
+			"initialViewportFitValueHint": "cover"
+		},
+		"Keyboard": {}
+	}
+}

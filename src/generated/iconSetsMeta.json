@@ -1,0 +1,51 @@
+[
+  {
+    "prefix": "mdi",
+    "label": "MDI",
+    "total": 95,
+    "width": 24,
+    "height": 24
+  },
+  {
+    "prefix": "lucide",
+    "label": "Lucide",
+    "total": 60,
+    "width": 24,
+    "height": 24
+  },
+  {
+    "prefix": "tabler",
+    "label": "Tabler",
+    "total": 60,
+    "width": 24,
+    "height": 24
+  },
+  {
+    "prefix": "ph",
+    "label": "Phosphor",
+    "total": 60,
+    "width": 256,
+    "height": 256
+  },
+  {
+    "prefix": "solar",
+    "label": "Solar",
+    "total": 60,
+    "width": 24,
+    "height": 24
+  },
+  {
+    "prefix": "fa6-solid",
+    "label": "FA Solid",
+    "total": 60,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "prefix": "fluent-emoji-flat",
+    "label": "Emoji Datar",
+    "total": 60,
+    "width": 32,
+    "height": 32
+  }
+]

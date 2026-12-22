@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+
+    <!-- Area aman lingkaran Android 12+ (pusat 144,144; radius aman <= 80dp) -->
+    <group
+        android:translateX="72"
+        android:translateY="72"
+        android:scaleX="0.72"
+        android:scaleY="0.72">
+
+        <!-- Punggung atas dompet & celah kantong -->
+        <path
+            android:fillColor="#F7FAF7"
+            android:pathData="M26,96 L26,80 Q26,66 42,66 L146,66 Q162,66 162,80 L162,96 Z" />
+        <path
+            android:fillColor="#3F765F"
+            android:pathData="M37,87 L37,81 Q37,74 45,74 L149,74 Q155,74 155,82 L155,92 Z" />
+
+        <!-- Daun awal (skala 0.74 di pivot 100,102, sama dengan keadaan awal intro 0,00 dtk) -->
+        <group
+            android:pivotX="100"
+            android:pivotY="102"
+            android:scaleX="0.74"
+            android:scaleY="0.74">
+            <path
+                android:fillColor="#3F765F"
+                android:strokeColor="#3F765F"
+                android:strokeWidth="11"
+                android:strokeLineJoin="round"
+                android:pathData="M100,22 C121,36 129,56 125,76 C122,89 112,99 100,106 C88,99 78,89 75,76 C71,56 79,36 100,22 Z" />
+            <path
+                android:fillColor="#C2E2D2"
+                android:pathData="M100,23 C121,37 129,56 125,76 C122,89 112,98 100,105 C88,98 78,89 75,76 C71,56 79,37 100,23 Z" />
+            <path
+                android:fillColor="#00000000"
+                android:strokeColor="#3F765F"
+                android:strokeWidth="4.4"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M100,44 L100,105 M100,61 L88,49 M100,61 L112,49 M100,77 L87,64 M100,77 L113,64" />
+        </group>
+
+        <!-- Badan depan dompet & garis kartu -->
+        <path
+            android:fillColor="#F7FAF7"
+            android:pathData="M26,79 Q26,84 37,84 L79,84 C84,95 92,103 100,108 C108,103 116,95 121,84 L148,84 Q166,84 166,102 L166,150 Q166,170 146,170 L46,170 Q26,170 26,150 Z" />
+        <path
+            android:fillColor="#AED8C4"
+            android:pathData="M47.5,128 L100.5,128 A3.5,3.5 0 0 1 104,131.5 L104,131.5 A3.5,3.5 0 0 1 100.5,135 L47.5,135 A3.5,3.5 0 0 1 44,131.5 L44,131.5 A3.5,3.5 0 0 1 47.5,128 Z" />
+
+        <!-- Gesper/kancing awal (sedikit terbuka +6, sama dengan t=0,00 dtk intro) -->
+        <group android:translateX="6">
+            <path
+                android:fillColor="#3F765F"
+                android:strokeColor="#3F765F"
+                android:strokeWidth="9"
+                android:strokeLineJoin="round"
+                android:pathData="M142,112 L163,112 Q175,112 175,123 L175,139 Q175,150 163,150 L142,150 A19,19 0 0 1 142,112 Z" />
+            <path
+                android:fillColor="#F7FAF7"
+                android:pathData="M142,112 L163,112 Q175,112 175,123 L175,139 Q175,150 163,150 L142,150 A19,19 0 0 1 142,112 Z" />
+            <path
+                android:fillColor="#9FD0B9"
+                android:pathData="M143,124.6 A6.4,6.4 0 1 1 142.99,124.6 Z" />
+        </group>
+    </group>
+</vector>
