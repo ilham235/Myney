@@ -326,11 +326,11 @@ function vGrafik(snap: ViewSnapshot, UI: UiState): string {
 
   const menuHtml = menuOpen
     ? `<div class="g-period-menu" id="g-period-menu" role="menu" aria-label="Pilih jenis periode">${menuItems
-        .map((opt) => {
-          const active = UI.gRange === opt.v;
-          return `<button type="button" class="g-menu-item${active ? ' is-active' : ''}" role="menuitemradio" aria-checked="${active}" data-act="g-range-menu" data-v="${opt.v}"><span>${opt.label}</span><span class="g-menu-chk" aria-hidden="true">${active ? I.check : ''}</span></button>`;
-        })
-        .join('')}</div>`
+      .map((opt) => {
+        const active = UI.gRange === opt.v;
+        return `<button type="button" class="g-menu-item${active ? ' is-active' : ''}" role="menuitemradio" aria-checked="${active}" data-act="g-range-menu" data-v="${opt.v}"><span>${opt.label}</span><span class="g-menu-chk" aria-hidden="true">${active ? I.check : ''}</span></button>`;
+      })
+      .join('')}</div>`
     : '';
 
   let secondRowHtml = '';
@@ -490,8 +490,8 @@ export function addBody(snap: ViewSnapshot, UI: UiState): string {
     f.mode === 'transfer'
       ? null
       : visibleCats.find((c) => c.id === f.cat) ||
-        snap.cats.find((c) => c.id === f.cat && c.kind === f.mode) ||
-        null;
+      snap.cats.find((c) => c.id === f.cat && c.kind === f.mode) ||
+      null;
 
   const selectedAcct = snap.accts.find((a) => a.id === f.acct) || snap.accts[0] || null;
   const fromAcct = snap.accts.find((a) => a.id === f.fromAcct) || null;
@@ -549,11 +549,10 @@ export function addBody(snap: ViewSnapshot, UI: UiState): string {
             </span>
           </button>
 
-          ${
-            snap.accts.length < 2
-              ? '<div class="add-tr-warn">Tambahkan minimal 2 rekening di menu Laporan → Rekening untuk melakukan transfer.</div>'
-              : ''
-          }
+          ${snap.accts.length < 2
+        ? '<div class="add-tr-warn">Tambahkan minimal 2 rekening di menu Laporan → Rekening untuk melakukan transfer.</div>'
+        : ''
+      }
         </div>
       </div>
     `;
@@ -563,12 +562,12 @@ export function addBody(snap: ViewSnapshot, UI: UiState): string {
         const isSel = selectedCat?.id === c.id;
         return `<button type="button" class="add-cat-cell" data-act="add-cat-pick" data-id="${esc(c.id)}" aria-pressed="${isSel}">
           ${renderCategoryIcon({
-            icon_type: c.icon_type,
-            icon_value: c.icon_value,
-            icon_bg: isSel ? 'var(--accent)' : 'var(--add-cat-idle)',
-            sizePx: 48,
-            className: isSel ? 'cat-add-sel' : 'cat-add-idle',
-          })}
+          icon_type: c.icon_type,
+          icon_value: c.icon_value,
+          icon_bg: isSel ? 'var(--accent)' : 'var(--add-cat-idle)',
+          sizePx: 48,
+          className: isSel ? 'cat-add-sel' : 'cat-add-idle',
+        })}
           <span class="add-cat-nm">${esc(c.name)}</span>
         </button>`;
       })
@@ -581,11 +580,10 @@ export function addBody(snap: ViewSnapshot, UI: UiState): string {
 
     midArea = `
       <div class="add-mid">
-        ${
-          visibleCats.length === 0
-            ? '<div class="add-cat-empty">Semua kategori disembunyikan. Ketuk <b>Atur</b> untuk menampilkan atau menambah kategori.</div>'
-            : ''
-        }
+        ${visibleCats.length === 0
+        ? '<div class="add-cat-empty">Semua kategori disembunyikan. Ketuk <b>Atur</b> untuk menampilkan atau menambah kategori.</div>'
+        : ''
+      }
         <div class="add-cat-grid">${tiles}${settingsTile}</div>
       </div>
     `;
@@ -624,11 +622,10 @@ export function addBody(snap: ViewSnapshot, UI: UiState): string {
       <div class="add-note-row">
         <label class="add-note-lbl" for="add-note">Catatan :</label>
         <input id="add-note" class="add-note-inp" type="text" enterkeyhint="done" maxlength="120" value="${esc(f.note)}" placeholder="Masukkan catatan..." autocomplete="off">
-        ${
-          previewSrc
-            ? `<div class="add-note-thumb-wrap"><button type="button" class="add-note-thumb" data-act="add-photo-pick" aria-label="Ganti foto"><img src="${esc(previewSrc)}" alt="Foto lampiran"></button><button type="button" class="add-note-thumb-del" data-act="add-photo-del" aria-label="Hapus foto">${I.x}</button></div>`
-            : ''
-        }
+        ${previewSrc
+      ? `<div class="add-note-thumb-wrap"><button type="button" class="add-note-thumb" data-act="add-photo-pick" aria-label="Ganti foto"><img src="${esc(previewSrc)}" alt="Foto lampiran"></button><button type="button" class="add-note-thumb-del" data-act="add-photo-del" aria-label="Hapus foto">${I.x}</button></div>`
+      : ''
+    }
         <button type="button" class="add-cam-btn" data-act="add-photo-pick" aria-label="Lampirkan foto">${I.cam}</button>
       </div>
 
@@ -692,11 +689,11 @@ function vAnalisis(snap: ViewSnapshot, UI: UiState): string {
 
   const topCatHtml = an.topCat
     ? `<span class="topcat-inline">${renderCategoryIcon({
-        icon_type: an.topCat.c.icon_type,
-        icon_value: an.topCat.c.icon_value,
-        icon_bg: an.topCat.c.icon_bg,
-        sizePx: 22,
-      })}<span>${esc(an.topCat.c.name)}</span></span>`
+      icon_type: an.topCat.c.icon_type,
+      icon_value: an.topCat.c.icon_value,
+      icon_bg: an.topCat.c.icon_bg,
+      sizePx: 22,
+    })}<span>${esc(an.topCat.c.name)}</span></span>`
     : '-';
 
   h += `<div class="stats" style="margin-top:10px"><div class="card stat"><div class="lab">Rata-rata/hari</div><div class="val">${rp(avg)}</div></div><div class="card stat"><div class="lab">Dibanding bulan lalu</div><div class="val ${deltaClass}">${deltaText}</div></div><div class="card stat"><div class="lab">Kategori terbesar</div><div class="val">${topCatHtml}</div></div><div class="card stat"><div class="lab">Jumlah transaksi</div><div class="val">${an.curCount}</div></div></div>`;
@@ -769,6 +766,7 @@ function vSaya(snap: ViewSnapshot): string {
   h += `<div class="card profile"><span class="avatar">${esc(nm.trim().charAt(0).toUpperCase() || 'M')}</span><div style="flex:1;min-width:0"><label class="lab" for="p-name">Nama</label><input class="inp" id="p-name" data-bind="profile.name" value="${esc(nm)}" maxlength="30" style="margin-top:4px" autocomplete="off"></div></div>`;
   h += `<div class="sec-t">Tampilan</div><div class="seg theme-seg" role="group" aria-label="Tampilan tema"><span class="theme-seg-ind" aria-hidden="true"></span>${segBtn('theme', 'light', `${I.sun}<span>Terang</span>`, th)}${segBtn('theme', 'dark', `${I.moon}<span>Gelap</span>`, th)}</div>`;
   h += `<div class="sec-t">Preferensi input</div><div class="card"><button type="button" class="menu" data-act="toggle-haptic" role="switch" aria-checked="${snap.hapticEnabled}"><span>Getaran tombol numpad<small>Umpan balik getar halus saat mengetuk angka</small></span><span class="switch-pill${snap.hapticEnabled ? ' on' : ''}" aria-hidden="true"><i></i></span></button></div>`;
+  h += `<div class="sec-t">Bantuan</div><div class="card"><button type="button" class="menu" data-act="open-tutorial"><span>Panduan aplikasi<small>Ikuti room tour pengenalan seluruh fitur Myney</small></span><span class="link">Mulai</span></button></div>`;
   h += `<div class="sec-t">Data</div><div class="card"><div class="menu"><span>Ringkasan<small>${txCount} transaksi${transferCount ? ` · ${transferCount} transfer` : ''} · ${catCount} kategori · ${acctCount} rekening</small></span></div><button class="menu" data-act="backup"><span>Cadangkan data<small>Ekspor satu file .json beserta gambar</small></span><span class="link">Buka</span></button><button class="menu" data-act="restore"><span>Pulihkan dari cadangan<small>Impor dari file .json dengan validasi</small></span><span class="link">Buka</span></button><button class="menu" data-act="ask-sample"><span>Muat data contoh<small>Mengganti data saat ini</small></span><span class="link">Muat</span></button><button class="menu" data-act="ask-wipe"><span class="danger-txt">Hapus semua data<small>Tidak bisa dibatalkan</small></span><span class="link danger-txt">Hapus</span></button></div>`;
   h += '<p class="hint" style="margin-top:16px">Seluruh data tersimpan offline di SQLite privat perangkat ini. Mata uang: Rupiah (Rp). Myney versi 1.0.</p>';
   return h;
@@ -834,11 +832,10 @@ function mTx(snap: ViewSnapshot): string {
     icon_bg: cat.icon_bg,
     sizePx: 44,
   })}<div><b>${esc(cat.name)}</b><div class="${t.kind}" style="font:700 22px var(--fd)">${t.kind === 'out' ? '-' : '+'}${rp(t.amount)}</div></div><button class="icon-btn" data-act="close" aria-label="Tutup">${I.x}</button></div>`;
-  h += `<dl class="kv"><dt>Tanggal</dt><dd>${fullDate(t.date)}</dd><dt>Rekening</dt><dd>${t.account_name ? esc(t.account_name) : '-'}</dd><dt>Catatan</dt><dd>${t.note ? esc(t.note) : '-'}</dd>${
-    t.plan_id && t.plan_name
-      ? `<dt>Terkait rencana</dt><dd><button type="button" class="link" data-act="tx-open-plan" data-id="${esc(t.plan_id)}">${esc(t.plan_name)}</button></dd>`
-      : ''
-  }</dl>`;
+  h += `<dl class="kv"><dt>Tanggal</dt><dd>${fullDate(t.date)}</dd><dt>Rekening</dt><dd>${t.account_name ? esc(t.account_name) : '-'}</dd><dt>Catatan</dt><dd>${t.note ? esc(t.note) : '-'}</dd>${t.plan_id && t.plan_name
+    ? `<dt>Terkait rencana</dt><dd><button type="button" class="link" data-act="tx-open-plan" data-id="${esc(t.plan_id)}">${esc(t.plan_name)}</button></dd>`
+    : ''
+    }</dl>`;
   if (imgUrl) h += `<img class="pic" src="${esc(imgUrl)}" alt="Gambar transaksi">`;
   return h;
 }
@@ -885,21 +882,21 @@ function mAcctPick(snap: ViewSnapshot, m: Extract<ModalState, { k: 'acct-pick' }
 
   const listHtml = items.length
     ? `<div class="card">${items
-        .map((a) => {
-          const info = balInfoMap.get(a.id);
-          const bal = info?.balance ?? a.init ?? 0;
-          const avail = info?.available ?? bal;
-          const isSel = a.id === m.selectedId;
-          const subText = m.showAvailable
-            ? `Saldo: ${rps(bal)} · Tersedia: ${rps(avail)}`
-            : `Saldo: ${rps(bal)}`;
-          return `<button type="button" class="ap-row" data-act="ap-select" data-id="${esc(a.id)}" aria-pressed="${isSel}">
+      .map((a) => {
+        const info = balInfoMap.get(a.id);
+        const bal = info?.balance ?? a.init ?? 0;
+        const avail = info?.available ?? bal;
+        const isSel = a.id === m.selectedId;
+        const subText = m.showAvailable
+          ? `Saldo: ${rps(bal)} · Tersedia: ${rps(avail)}`
+          : `Saldo: ${rps(bal)}`;
+        return `<button type="button" class="ap-row" data-act="ap-select" data-id="${esc(a.id)}" aria-pressed="${isSel}">
           <span class="ico">${esc(a.icon_value)}</span>
           <span class="t"><b>${esc(a.name)}</b><span>${subText}</span></span>
           <span class="ap-chk" aria-hidden="true">${isSel ? I.check : ''}</span>
         </button>`;
-        })
-        .join('')}</div>`
+      })
+      .join('')}</div>`
     : `<div class="card empty"><b>Belum ada rekening</b>Tambahkan rekening dari menu Laporan → Rekening.</div>`;
 
   return `${head(title)}${listHtml}`;
@@ -922,9 +919,9 @@ function mDatePick(m: Extract<ModalState, { k: 'date-pick' }>): string {
         </div>
         <div class="dp-months">
           ${MS.map(
-            (name, idx) =>
-              `<button type="button" class="dp-mo-btn" data-act="dp-set-month" data-m="${idx}" aria-pressed="${idx === mo}">${name}</button>`
-          ).join('')}
+      (name, idx) =>
+        `<button type="button" class="dp-mo-btn" data-act="dp-set-month" data-m="${idx}" aria-pressed="${idx === mo}">${name}</button>`
+    ).join('')}
         </div>
       </div>
     `;
@@ -949,8 +946,8 @@ function mDatePick(m: Extract<ModalState, { k: 'date-pick' }>): string {
     body = `
       <div class="dp-dow-row">
         ${['M', 'S', 'S', 'R', 'K', 'J', 'S']
-          .map((d) => `<span class="dp-dow">${d}</span>`)
-          .join('')}
+        .map((d) => `<span class="dp-dow">${d}</span>`)
+        .join('')}
       </div>
       <div class="dp-grid">${cells.join('')}</div>
     `;
@@ -996,11 +993,11 @@ function mCatManage(
       (c) => `<div class="cm-row${c.hidden ? ' is-hidden' : ''}" data-cat-id="${esc(c.id)}">
         <button type="button" class="cm-drag" data-drag-cat="${esc(c.id)}" aria-label="Geser urutan ${esc(c.name)}">${I.drag}</button>
         ${renderCategoryIcon({
-          icon_type: c.icon_type,
-          icon_value: c.icon_value,
-          icon_bg: c.icon_bg,
-          sizePx: 36,
-        })}
+        icon_type: c.icon_type,
+        icon_value: c.icon_value,
+        icon_bg: c.icon_bg,
+        sizePx: 36,
+      })}
         <span class="t"><b>${esc(c.name)}</b>${c.hidden ? '<span>Disembunyikan</span>' : ''}</span>
         <button type="button" class="icon-btn sm" data-act="cm-toggle-hide" data-id="${esc(c.id)}" aria-label="${c.hidden ? 'Tampilkan' : 'Sembunyikan'} ${esc(c.name)}" aria-pressed="${Boolean(c.hidden)}">${c.hidden ? I.eyeOff : I.eye}</button>
         <button type="button" class="icon-btn sm" data-act="cm-edit" data-id="${esc(c.id)}" aria-label="Ubah ${esc(c.name)}">${I.edit}</button>
@@ -1029,16 +1026,14 @@ function mDiscardConfirm(
   const isPlan = m.target === 'plan';
   return `
     <div class="sh-t" style="margin-bottom:6px">Buang perubahan?</div>
-    <p class="hint" style="margin:0 0 18px">${
-      isPlan
-        ? 'Perubahan pada formulir rencana yang belum disimpan akan hilang.'
-        : 'Catatan transaksi yang belum disimpan akan hilang.'
+    <p class="hint" style="margin:0 0 18px">${isPlan
+      ? 'Perubahan pada formulir rencana yang belum disimpan akan hilang.'
+      : 'Catatan transaksi yang belum disimpan akan hilang.'
     }</p>
     <div class="dp-foot" style="padding:0">
       <button type="button" class="dp-btn" data-act="close">Lanjut edit</button>
-      <button type="button" class="dp-btn dp-btn-danger" data-act="${
-        isPlan ? 'plan-form-discard' : 'add-discard'
-      }">Buang</button>
+      <button type="button" class="dp-btn dp-btn-danger" data-act="${isPlan ? 'plan-form-discard' : 'add-discard'
+    }">Buang</button>
     </div>
   `;
 }
@@ -1143,13 +1138,13 @@ function mPeriod(m: Extract<ModalState, { k: 'period' }>): string {
     const weekRange =
       m.mode === 'mingguan'
         ? rangeOf(
-            'mingguan',
-            new Date(
-              Number(m.selectedDate.slice(0, 4)),
-              Number(m.selectedDate.slice(5, 7)) - 1,
-              Number(m.selectedDate.slice(8, 10))
-            )
+          'mingguan',
+          new Date(
+            Number(m.selectedDate.slice(0, 4)),
+            Number(m.selectedDate.slice(5, 7)) - 1,
+            Number(m.selectedDate.slice(8, 10))
           )
+        )
         : null;
 
     h += `<div class="nav-date"><button type="button" class="icon-btn sm" data-act="pm-calnav" data-dir="-1" aria-label="Bulan sebelumnya">${I.l}</button><b>${MONTHS[cmo - 1]} ${cy}</b><button type="button" class="icon-btn sm" data-act="pm-calnav" data-dir="1" aria-label="Bulan berikutnya">${I.r}</button></div>`;

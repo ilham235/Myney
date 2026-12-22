@@ -145,6 +145,11 @@ import {
   reportSubpage,
   type ViewSnapshot,
 } from './views.ts';
+import {
+  TOUR_STEPS,
+  positionTourSpotlight,
+  renderTourMarkup,
+} from './roomTour.ts';
 
 const DRAFT_SESSION_KEY = 'myney.add_draft.v1';
 
@@ -205,6 +210,64 @@ let planFormBaseline = '';
 let depositPadReturnModal: Extract<ModalState, { k: 'plan-deposit' }> | null = null;
 let notifBannerDismissedSession = false;
 void notifBannerDismissedSession;
+let tourStep: number | null = null;
+let $tourRoot: HTMLElement | null = null;
+
+function ensureTourRoot(): HTMLElement {
+  if (!$tourRoot) {
+    $tourRoot = document.createElement('div');
+    $tourRoot.id = 'tour-root';
+    document.body.appendChild($tourRoot);
+  }
+  return $tourRoot;
+}
+
+function closeRoomTour(returnToRiwayatIfTambah = false): void {
+  tourStep = null;
+  if ($tourRoot) $tourRoot.innerHTML = '';
+  if (returnToRiwayatIfTambah && UI.tab === 'tambah') {
+    go('riwayat');
+  }
+}
+
+async function goToTourStep(step: number): Promise<void> {
+  const root = ensureTourRoot();
+  tourStep = step;
+  if (step <= 0) {
+    root.innerHTML = renderTourMarkup(0);
+    return;
+  }
+  const idx = Math.max(1, Math.min(TOUR_STEPS.length, step));
+  tourStep = idx;
+  const def = TOUR_STEPS[idx - 1];
+  const needNav = UI.tab !== def.tab || (def.repTab && UI.repTab !== def.repTab);
+  if (def.repTab) UI.repTab = def.repTab;
+  if (needNav) {
+    if (UI.tab !== def.tab) {
+      if (def.tab === 'tambah') {
+        UI.prevTab = UI.tab;
+        UI.form = createAddDraft(currentSnap?.cats || [], currentSnap?.accts || [], addDefaultsCache);
+        addEditBaseline = '';
+      } else {
+        if (UI.tab === 'tambah') dismissAddKeyboard(true);
+        UI.form = null;
+      }
+      UI.tab = def.tab;
+    }
+    UI.searchOpen = false;
+    UI.gMenuOpen = false;
+    UI.modal = null;
+    if ($navRoot) syncPersistentNav($navRoot, UI);
+    await refreshAndRender(false);
+  }
+  if (tourStep !== idx) return;
+  root.innerHTML = renderTourMarkup(idx);
+  window.requestAnimationFrame(() => {
+    if (tourStep === idx && $tourRoot) {
+      positionTourSpotlight($tourRoot, idx);
+    }
+  });
+}
 let renderToken = 0;
 let searchQueryToken = 0;
 let suppressNextBackClick = false;
@@ -419,8 +482,8 @@ function openPlanTransactionInTambah(opts: {
     opts.categoryId && opts.cats.some((c) => c.id === opts.categoryId && c.kind === 'out')
       ? opts.categoryId
       : resolveDefaultCat(opts.cats, 'out', addDefaultsCache) ||
-        opts.cats.find((c) => c.kind === 'out' && !c.hidden)?.id ||
-        '';
+      opts.cats.find((c) => c.kind === 'out' && !c.hidden)?.id ||
+      '';
   const toAcct = opts.accts.find((a) => a.id !== opts.accountId)?.id || '';
   const form: TransactionForm = {
     mode: 'out',
@@ -608,18 +671,18 @@ function updateAddNumpadDom(): void {
     const targetValid =
       f.mode === 'transfer'
         ? Boolean(
-            f.fromAcct &&
-              f.toAcct &&
-              f.fromAcct !== f.toAcct &&
-              accts.some((a) => a.id === f.fromAcct) &&
-              accts.some((a) => a.id === f.toAcct)
-          )
+          f.fromAcct &&
+          f.toAcct &&
+          f.fromAcct !== f.toAcct &&
+          accts.some((a) => a.id === f.fromAcct) &&
+          accts.some((a) => a.id === f.toAcct)
+        )
         : Boolean(
-            f.cat &&
-              f.acct &&
-              cats.some((c) => c.id === f.cat && c.kind === f.mode) &&
-              accts.some((a) => a.id === f.acct)
-          );
+          f.cat &&
+          f.acct &&
+          cats.some((c) => c.id === f.cat && c.kind === f.mode) &&
+          accts.some((a) => a.id === f.acct)
+        );
     const needsEval = ev.hasOperator;
     const enabled = needsEval ? true : ev.isPositive && targetValid;
     confirmEl.classList.toggle('is-disabled', !enabled);
@@ -699,7 +762,7 @@ function activateAddNoteFocus(): void {
   });
 
   if (Capacitor.isNativePlatform()) {
-    void Keyboard.show().catch(() => {});
+    void Keyboard.show().catch(() => { });
   }
 }
 
@@ -719,7 +782,7 @@ function dismissAddKeyboard(restoreNumpad = true): void {
     updateKeyboardOffset();
   }
   if (Capacitor.isNativePlatform()) {
-    void Keyboard.hide().catch(() => {});
+    void Keyboard.hide().catch(() => { });
   }
 }
 
@@ -2415,6 +2478,26 @@ async function handleAction(a: string, d: DOMStringMap): Promise<void> {
       await refreshAndRender(true);
       break;
     }
+    case 'open-tutorial':
+      await goToTourStep(1);
+      break;
+    case 'tut-next':
+      if (tourStep !== null) {
+        if (tourStep === 0) {
+          await SettingsRepo.set('tutorial_seen', '1');
+        }
+        await goToTourStep(Math.min(TOUR_STEPS.length, tourStep + 1));
+      }
+      break;
+    case 'tut-prev':
+      if (tourStep !== null) {
+        await goToTourStep(Math.max(1, tourStep - 1));
+      }
+      break;
+    case 'tut-exit':
+      await SettingsRepo.set('tutorial_seen', '1');
+      closeRoomTour(true);
+      break;
     case 'backup':
       UI.modal = { k: 'backup' };
       renderModalOnly();
@@ -2820,11 +2903,11 @@ async function handleAction(a: string, d: DOMStringMap): Promise<void> {
       const computedTarget =
         draft.type === 'target' && draft.items.length > 0 && draft.auto_target
           ? draft.items.reduce(
-              (acc, it) =>
-                acc +
-                Math.max(0, Math.round(it.est_price || 0)) * Math.max(1, Math.round(it.qty || 1)),
-              0
-            )
+            (acc, it) =>
+              acc +
+              Math.max(0, Math.round(it.est_price || 0)) * Math.max(1, Math.round(it.qty || 1)),
+            0
+          )
           : Math.max(0, Math.round(draft.target_amount || 0));
 
       const planRecord: Plan = {
@@ -2852,14 +2935,14 @@ async function handleAction(a: string, d: DOMStringMap): Promise<void> {
       const itemRecords: PlanItem[] | undefined =
         draft.type === 'target'
           ? draft.items.map((it, idx) => ({
-              id: it.id,
-              plan_id: planId,
-              name: it.name.trim(),
-              est_price: Math.max(0, Math.round(it.est_price || 0)),
-              qty: Math.max(1, Math.round(it.qty || 1)),
-              sort_order: idx,
-              transaction_id: it.transaction_id,
-            }))
+            id: it.id,
+            plan_id: planId,
+            name: it.name.trim(),
+            est_price: Math.max(0, Math.round(it.est_price || 0)),
+            qty: Math.max(1, Math.round(it.qty || 1)),
+            sort_order: idx,
+            transaction_id: it.transaction_id,
+          }))
           : undefined;
 
       try {
@@ -3571,7 +3654,7 @@ function setupAddInteractions(): void {
         setNoteEditingState(true);
       }
       updateKeyboardOffset();
-    }).catch(() => {});
+    }).catch(() => { });
 
     void Keyboard.addListener('keyboardDidShow', (info) => {
       reportedKeyboardHeightPx = info.keyboardHeight || 0;
@@ -3579,12 +3662,12 @@ function setupAddInteractions(): void {
         setNoteEditingState(true);
       }
       updateKeyboardOffset();
-    }).catch(() => {});
+    }).catch(() => { });
 
     void Keyboard.addListener('keyboardWillHide', () => {
       reportedKeyboardHeightPx = 0;
       updateKeyboardOffset();
-    }).catch(() => {});
+    }).catch(() => { });
 
     void Keyboard.addListener('keyboardDidHide', () => {
       reportedKeyboardHeightPx = 0;
@@ -3595,14 +3678,14 @@ function setupAddInteractions(): void {
         }
         setNoteEditingState(false);
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     void App.addListener('appStateChange', ({ isActive }) => {
       if (isActive && UI.tab === 'tambah') {
         updateKeyboardOffset();
         fitAddAmountFontSize();
       }
-    }).catch(() => {});
+    }).catch(() => { });
   }
 }
 
@@ -3892,10 +3975,10 @@ export async function bootstrapApp(): Promise<void> {
     introPlayedThisLaunch || savedDraft
       ? 'off'
       : resolveIntroPlaybackVariant({
-          explicitMode: hint.mode,
-          introSeen: hint.seen,
-          prefersReducedMotion: prefersReducedMotionNow(),
-        });
+        explicitMode: hint.mode,
+        introSeen: hint.seen,
+        prefersReducedMotion: prefersReducedMotionNow(),
+      });
   introPlayedThisLaunch = true;
 
   let startupErrorMessage: string | null = null;
@@ -3945,6 +4028,11 @@ export async function bootstrapApp(): Promise<void> {
     }
     if (startupErrorMessage) {
       toast('Gagal memuat database lokal.');
+    } else if (!savedDraft) {
+      const s = await SettingsRepo.getAll();
+      if (s.tutorial_seen !== '1' && !UI.modal) {
+        await goToTourStep(0);
+      }
     }
     return;
   }
@@ -4005,4 +4093,11 @@ export async function bootstrapApp(): Promise<void> {
       onComplete: done,
     });
   });
+
+  if (!startupErrorMessage && !savedDraft) {
+    const s = await SettingsRepo.getAll();
+    if (s.tutorial_seen !== '1' && !UI.modal) {
+      await goToTourStep(0);
+    }
+  }
 }

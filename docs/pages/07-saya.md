@@ -16,8 +16,9 @@ Halaman pengaturan dan manajemen data (Tab `saya`).
 2. **Tampilan Tema (`.seg.theme-seg`)**:
    - Dua pilihan: **Terang** (`light`, ikon `I.sun`) dan **Gelap** (`dark`, ikon `I.moon`) dengan sliding pill `.theme-seg-ind` (`syncThemeSeg`).
    - (Catatan: opsi *Otomatis* dan kartu *Animasi intro* tidak ditampilkan di UI halaman Saya sejak versi `1.0.8`, namun handler `intro-mode` dan `anim-mode` tetap ada di `app.ts`.)
-3. **Preferensi Input**:
+3. **Preferensi Input & Bantuan**:
    - Switch **Getaran tombol numpad** (`toggle-haptic`).
+   - Tombol **Panduan aplikasi** (`open-tutorial`) untuk memulai ulang Room Tour interaktif (yang otomatis ditawarkan 1x saat pertama kali aplikasi dibuka).
 4. **Manajemen Data**:
    - Ringkasan jumlah transaksi, transfer, kategori, dan rekening.
    - **Cadangkan data** (`backup` → ekspor `.json` beserta gambar lewat SAF/Share).

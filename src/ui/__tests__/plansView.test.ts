@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { blankState } from '../../logic/defaults.ts';
 import type { UiState } from '../../types/models.ts';
 import { renderAppHtml, renderModalHtml, type ViewSnapshot } from '../views.ts';
+import { TOUR_STEPS, renderTourMarkup } from '../roomTour.ts';
 
 function makeSnapshot(overrides: Partial<ViewSnapshot> = {}): ViewSnapshot {
   const cats = blankState().cats;
@@ -120,6 +121,16 @@ describe('UI Laporan (Analisis & Rekening) dan Saya', () => {
 
     const sayaHtml = renderAppHtml(snap, makeBaseUi({ tab: 'saya' }));
     expect(sayaHtml).toContain('Tampilan');
+    expect(sayaHtml).toContain('data-act="open-tutorial"');
     expect(sayaHtml).not.toContain('Pengingat rencana');
+
+    const offerHtml = renderTourMarkup(0);
+    expect(offerHtml).toContain('Ikuti Tur');
+    expect(offerHtml).toContain('data-act="tut-exit"');
+
+    const step1Html = renderTourMarkup(1);
+    expect(step1Html).toContain(`Tur 1 / ${TOUR_STEPS.length}`);
+    expect(step1Html).toContain('tour-spot');
+    expect(step1Html).toContain('Periode &amp; Ringkasan Riwayat');
   });
 });
